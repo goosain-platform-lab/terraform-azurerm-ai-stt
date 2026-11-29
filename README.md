@@ -13,7 +13,8 @@ Terraform module for a **real-time speech-to-text and translation** workload on 
 - **Secretless by default:** key auth is off on every service. Apps use managed identities and RBAC, and deployment uses OIDC, so no secret exists anywhere.
 - **Private networking:** Speech, Translator, Storage and Key Vault are reachable only through private endpoints with private DNS. Only the two web apps are public.
 - **Reusable, versioned module:** consumed at a pinned tag by [terraform-azurerm-ai-stt-batch](https://github.com/goosain-platform-lab/terraform-azurerm-ai-stt-batch) and [ai-landing-zone-lab](https://github.com/goosain-platform-lab/ai-landing-zone-lab).
-- **CI quality gates:** `terraform fmt`, `terraform validate`, tflint and Checkov on every pull request, with actions pinned to commit SHAs.
+- **CI quality gates:** `terraform fmt`, `terraform validate` and tflint on every pull request, with actions pinned to commit SHAs.
+- **Security gate:** CodeQL (workflows), Trivy (configuration) and dependency review on every pull request: one that introduces a high or critical finding can't merge, and only `main` deploys.
 
 **Status:** validated in CI; not deployed, to avoid running costs.
 
